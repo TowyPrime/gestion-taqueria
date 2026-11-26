@@ -44,13 +44,11 @@ class OrderQueueTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         onTap: onTap,
         child: Padding(
-          // Control absoluto del relleno sin el padding interno forzado de ListTile
           padding: EdgeInsets.all(isTurno ? 14.0 : 10.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Fila superior: ID del pedido (más grande si es turno) y Tipo de pedido
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

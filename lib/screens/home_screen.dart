@@ -23,7 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!_isInitialized) {
       _isInitialized = true;
       final shortestSide = MediaQuery.sizeOf(context).shortestSide;
-      _isTablet = shortestSide >= shortSize;
+      _isTablet = shortestSide >= ladoCortoMinimo;
 
       if (_isTablet) {
         SystemChrome.setPreferredOrientations([
@@ -57,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Home'),
+        title: const Text('Cocina'),
         actions: [
           IconButton(icon: const Icon(Icons.logout), onPressed: _cerrarSesion),
         ],

@@ -55,7 +55,7 @@ class Pedido {
   (String? etiqueta, String? siguienteEstado) get infoSiguienteEstado {
     return switch (status) {
       'pendiente' => ('Empezar a preparar', 'en preparación'),
-      'en preparación' || 'preparando' => ('Listo', 'listo para entrega'),
+      'en preparación' => ('Listo', 'listo para entrega'),
       _ => (null, null),
     };
   }
@@ -63,8 +63,7 @@ class Pedido {
   (IconData icono, String tipo) get infoTipoPedido {
     return switch (orderType.trim().toLowerCase()) {
       'mesa' => (Icons.table_restaurant_rounded, 'Mesa'),
-      'barra' => (Icons.countertops_rounded, 'Barra'),
-      'para llevar' ||
+      'barra' => (Icons.table_bar_rounded, 'Barra'),
       'para_llevar' => (Icons.shopping_bag_rounded, 'Para llevar'),
       'domicilio' => (Icons.delivery_dining_rounded, 'Domicilio'),
       _ => (Icons.receipt_long_rounded, 'Desconocido'),

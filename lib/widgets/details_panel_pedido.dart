@@ -70,7 +70,7 @@ class DetailsPanelPedido extends StatelessWidget {
                             SizedBox(
                               width: 40,
                               child: Text(
-                                '${producto.quantity} x',
+                                '${producto.quantity} ×',
                                 style: textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -89,11 +89,12 @@ class DetailsPanelPedido extends StatelessWidget {
                                     ),
                                   ),
                                   const SizedBox(height: 4),
-                                  if (producto.type == 'plato' ||
-                                      producto.quantity > 1) ...[
+                                  if (producto.type == 'plato') ...[
                                     Text(
-                                      'El plato contiene:',
-                                      style: textTheme.headlineSmall,
+                                      'Este plato contiene:',
+                                      style: textTheme.bodyMedium?.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                   ],
                                   ...items.map(
@@ -130,7 +131,9 @@ class DetailsPanelPedido extends StatelessWidget {
                 icon: Icon(Icons.arrow_forward_ios, size: 16),
                 label: Text(
                   etiqueta,
-                  style: textTheme.titleMedium?.copyWith(color: Colors.white),
+                  style: textTheme.titleMedium?.copyWith(
+                    color: colorScheme.onPrimary,
+                  ),
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: colorScheme.primary,
