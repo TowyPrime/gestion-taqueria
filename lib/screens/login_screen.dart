@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:gestion_taqueria_lety/utils/how_notification.dart';
+import 'package:gestion_taqueria_lety/utils/show_notification.dart';
 
 final _emailRegExp = RegExp(
   r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',

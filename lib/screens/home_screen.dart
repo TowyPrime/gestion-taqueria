@@ -1,9 +1,8 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gestion_taqueria_lety/screens/order_screen.dart';
 import 'package:gestion_taqueria_lety/utils/constants.dart';
-import 'package:gestion_taqueria_lety/utils/how_notification.dart';
+import 'package:gestion_taqueria_lety/utils/functions.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -42,24 +41,18 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  Future<void> _cerrarSesion() async {
-    await FirebaseAuth.instance.signOut();
-    if (mounted) {
-      showNotification(
-        context,
-        message: 'Cerraste sesión correctamente',
-        type: NotificationType.success,
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Cocina'),
+        title: Text('Gestión de taquería Lety'),
         actions: [
-          IconButton(icon: const Icon(Icons.logout), onPressed: _cerrarSesion),
+          IconButton(
+            onPressed: () async {
+              await cerrarSesion(context);
+            },
+            icon: Icon(Icons.logout_rounded),
+          ),
         ],
       ),
       body: const OrderScreen(),
