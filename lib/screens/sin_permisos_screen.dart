@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gestion_taqueria_lety/utils/functions.dart';
+import 'package:gestion_taqueria_lety/utils/auth_helper.dart';
 
 class SinPermisosScreen extends StatelessWidget {
   const SinPermisosScreen({super.key});

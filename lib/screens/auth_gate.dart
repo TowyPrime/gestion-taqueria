@@ -14,10 +14,10 @@ class AuthGate extends StatelessWidget {
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return LoadingScreen();
+          return const LoadingScreen();
         }
         if (snapshot.hasError) {
-          return ErrorScreen();
+          return const ErrorScreen(isScreenError: true);
         }
 
         final user = snapshot.data;
@@ -25,7 +25,7 @@ class AuthGate extends StatelessWidget {
         if (user != null) {
           return RoleGate(uid: user.uid);
         }
-        return LoginScreen();
+        return const LoginScreen();
       },
     );
   }

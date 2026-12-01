@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gestion_taqueria_lety/screens/order_screen.dart';
 import 'package:gestion_taqueria_lety/utils/constants.dart';
-import 'package:gestion_taqueria_lety/utils/functions.dart';
+import 'package:gestion_taqueria_lety/utils/auth_helper.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

@@ -4,7 +4,7 @@ enum UserRol {
   caja;
 
   static UserRol? fromString(String? rol) {
-    return switch (rol?.trim().toLowerCase()) {
+    return switch (rol) {
       'admin' => UserRol.admin,
       'cocina' => UserRol.cocina,
       'caja' => UserRol.caja,

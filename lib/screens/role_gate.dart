@@ -5,6 +5,7 @@ import 'package:gestion_taqueria_lety/screens/home_screen.dart';
 import 'package:gestion_taqueria_lety/screens/sin_permisos_screen.dart';
 import 'package:gestion_taqueria_lety/services/user_service.dart';
 import 'package:gestion_taqueria_lety/widgets/error_screen.dart';
+import 'package:gestion_taqueria_lety/widgets/loading_screen.dart';
 
 class RoleGate extends StatefulWidget {
   final String uid;
@@ -16,7 +17,7 @@ class RoleGate extends StatefulWidget {
 }
 
 class _RoleGateState extends State<RoleGate> {
-  late Stream<UserRol?> _rolStream;
+  late final Stream<UserRol?> _rolStream;
 
   final UserService _userService = UserService();
 
@@ -31,9 +32,13 @@ class _RoleGateState extends State<RoleGate> {
     return StreamBuilder<UserRol?>(
       stream: _rolStream,
       builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const LoadingScreen();
+        }
         if (snapshot.hasError) {
           return ErrorScreen(
             errorMessage: 'No se pudo obtener el rol de usuario',
+            isScreenError: true,
           );
         }
         final rol = snapshot.data;
