@@ -64,7 +64,7 @@ class Pedido {
     return switch (orderType.trim().toLowerCase()) {
       'mesa' => (Icons.table_restaurant_rounded, 'Mesa'),
       'barra' => (Icons.table_bar_rounded, 'Barra'),
-      'para_llevar' => (Icons.shopping_bag_rounded, 'Para llevar'),
+      'para llevar' => (Icons.shopping_bag_rounded, 'Para llevar'),
       'domicilio' => (Icons.delivery_dining_rounded, 'Domicilio'),
       _ => (Icons.receipt_long_rounded, 'Desconocido'),
     };

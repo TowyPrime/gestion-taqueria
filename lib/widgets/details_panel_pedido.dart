@@ -70,7 +70,7 @@ class DetailsPanelPedido extends StatelessWidget {
                             SizedBox(
                               width: 40,
                               child: Text(
-                                '${producto.quantity} ×',
+                                '${producto.quantity}',
                                 style: textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),

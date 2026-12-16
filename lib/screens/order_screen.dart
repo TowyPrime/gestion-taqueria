@@ -4,7 +4,7 @@ import 'package:gestion_taqueria_lety/models/pedido.dart';
 import 'package:gestion_taqueria_lety/services/order_service.dart';
 import 'package:gestion_taqueria_lety/utils/action_helper.dart';
 import 'package:gestion_taqueria_lety/utils/constants.dart';
-import 'package:gestion_taqueria_lety/utils/advice_banner.dart';
+import 'package:gestion_taqueria_lety/widgets/advice_banner.dart';
 import 'package:gestion_taqueria_lety/widgets/error_screen.dart';
 import 'package:gestion_taqueria_lety/widgets/list_panel_pedidos.dart';
 import 'package:gestion_taqueria_lety/widgets/order_card.dart';
@@ -128,6 +128,7 @@ class _OrderScreenState extends State<OrderScreen> {
         if (isFromCache)
           const AdviceBanner(
             message: 'Sin conexión: los pedidos mostrados puede que no estén actualizados',
+            backgroundColor: Colors.redAccent,
             icon: Icons.wifi_off,
           ),
         Expanded(
@@ -135,10 +136,11 @@ class _OrderScreenState extends State<OrderScreen> {
               ? const Center(child: Text('No hay pedidos disponibles'))
               : LayoutBuilder(
                   builder: (context, constraints) {
-                    if (constraints.maxWidth >= widthDesign) {
-                      return _buildDesktopLayout(pedidos);
-                    }
-                    return _buildMobileLayout(pedidos);
+                    final useSplitLayout = constraints.maxWidth >= widthDesign;
+
+                    return useSplitLayout
+                        ? _buildDesktopLayout(pedidos)
+                        : _buildMobileLayout(pedidos);
                   },
                 ),
         ),
@@ -153,8 +155,7 @@ class _OrderScreenState extends State<OrderScreen> {
         if (_cambiosEnCurso > 0)
           AdviceBanner(
             message: 'Enviando $_cambiosEnCurso cambio(s)',
-            icon: Icons.sync,
-            isCharging: true,
+            isLoading: true,
           ),
         Expanded(
           child: StreamBuilder<QuerySnapshot>(

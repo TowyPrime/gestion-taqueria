@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 
 class AdviceBanner extends StatelessWidget {
   final String message;
-  final IconData icon;
-  final bool isCharging;
+  final IconData? icon;
+  final Color backgroundColor;
+  final bool isLoading;
 
   const AdviceBanner({
     required this.message,
-    required this.icon,
-    this.isCharging = false,
+    this.icon,
+    this.isLoading = false,
+    this.backgroundColor = Colors.amber,
     super.key,
   });
 
@@ -16,20 +18,19 @@ class AdviceBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: Colors.amber.shade100,
+      color: backgroundColor,
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (isCharging)
+          if (isLoading)
             const SizedBox(
               width: 16,
               height: 16,
               child: CircularProgressIndicator(strokeWidth: 2),
             ),
           const SizedBox(width: 12),
-          Icon(icon),
-          const SizedBox(width: 8),
+          if (icon != null) Icon(icon),
           Text(
             message,
             style: TextStyle(

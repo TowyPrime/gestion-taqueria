@@ -54,7 +54,7 @@ class OrderQueueTile extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'Pedido #${pedido.idCorto}',
+                      '#${pedido.idCorto}',
                       style:
                           (isTurno
                                   ? textTheme.headlineSmall
